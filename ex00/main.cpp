@@ -25,7 +25,7 @@ int main(void)
 	try
 	{
 		std::vector<int>::iterator found = easyfind(numbers, TEST_2);
-		std::cout << "\nNumber = " << *found << "\n";
+		std::cout << "Number = " << *found << "\n";
 	}
 	catch(const std::exception& e)
 	{
@@ -46,12 +46,11 @@ int main(void)
 		if(found == duplicate.begin() + 1)
 			std::cout << "Found the first " << *found << "\n";
 		else
-			std::cout << "Found the wrong position\n";
+			std::cout << "Found number " << *found << "\n";
 	}
 	catch(const std::exception& e)
 	{
 		std::cerr << e.what() << '\n';
 	}
-	
 	return 0;
 }
