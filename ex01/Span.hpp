@@ -12,11 +12,16 @@ private:
 	std::vector<int> _container;
 
 public:
-	void addNumber(unsigned int num);
-	void shortestSpan() const;
-	void longestSpan() const;
+	int smalls;
+	int smallsPartner;
 
-	void printSpan() const;
+	void printContainer() const;
+	int longestSpan();
+	int shortestSpan();
+	int addNumber(int num);
+	void addMultipleNums(int num1, int num2);
+	int getSmallest() const;
+	int getLargest() const;
 
 	Span(unsigned int N);
 	Span(const Span& other);

@@ -1,12 +1,31 @@
 #include "Span.hpp"
 
-void Span::longestSpan() const
+void Span::addMultipleNums(int num1, int num2)
 {
-	if(_container.size() < 2)
-		throw std::runtime_error("longestSpan(): Container is too small");
+	if(N < 1)
+		throw std::runtime_error("addMultipleNums(): Container is empty");
+	if(N < 2)
+		throw std::runtime_error("addMultipleNums(): Container needs at least 2 numbers");
+	
+	int low = std::min(num1, num2);
+	int high = std::max(num1, num2);
 
-	// int i = 0;
-	int max = 0;
+	for(unsigned int i = 0; i < N; i++)
+	{
+		int num = low + rand() % (high - low + 1);
+		if(this->addNumber(num) == 1)
+			return;
+	}
+}
+
+int Span::shortestSpan()
+{
+	if(_container.empty())
+		throw std::runtime_error("shortestSpan(): Container is empty");
+	if(_container.size() < 2)
+		throw std::runtime_error("shortestSpan(): Container needs at least 2 numbers");
+
+	int diff = 0;
 	std::vector<int>::const_iterator it;
 	std::vector<int>::const_iterator init;
 
@@ -16,59 +35,83 @@ void Span::longestSpan() const
 		{
 			if(it == init)
 				continue;
+
+			int tmpDiff = *it - *init;
 	
-			int diff = *it - *init;
-	
-			if(diff < 0)
-				diff *= -1;
-			if(max == 0)
-				max = diff;
-			if(diff > max)
-				max = diff;
-			std::cout << "The difference between " << *it
-					  << " and " << *init << " is " << diff << "\n";
+			if(tmpDiff < 0)
+				tmpDiff *= -1;
+			if(diff == 0 || tmpDiff < diff)
+			{
+				diff = tmpDiff;
+				smalls = *it;
+				smallsPartner = *init;
+			}
 		}
 	}
-	std::cout << "LongestSpan: " << max << "\n";
+	return diff;
 }
 
-void Span::shortestSpan() const
+int Span::longestSpan()
 {
+	if(_container.empty())
+		throw std::runtime_error("LongestSpan(): Container is empty");
 	if(_container.size() < 2)
-		throw std::runtime_error("shortestSpan(): Container is too small");
+		throw std::runtime_error("longestSpan(): Container needs at least 2 numbers");
 
-	int min = 0;
+	int diff = 0;
 	std::vector<int>::const_iterator it;
+	std::vector<int>::const_iterator init;
 
 	for(it = _container.begin(); it != _container.end(); it++)
 	{
-		if(it == _container.begin())
-			continue;
-		int diff = *_container.begin() - *it;
+		for(init = it; init != _container.end(); init++)
+		{
+			if(it == init)
+				continue;
 
-		if(diff < 0)
-			diff *= -1;
-		if(min == 0)
-			min = diff;
-		if(diff < min)
-			min = diff;
+			int tmpDiff = *it - *init;
+
+			if(tmpDiff < 0)
+				tmpDiff *= -1;
+			if(diff == 0 || tmpDiff > diff)
+				diff = tmpDiff;
+		}
 	}
-	std::cout << "ShortestSpan: " << min << "\n";
+	return diff;
 }
 
-void Span::addNumber(unsigned int num)
+int Span::addNumber(int num)
 {
 	if(_container.size() == N)
 	{
 		throw std::runtime_error("addNumber(): Container is full");
+		return 1;
 	}
 	_container.push_back(num);
+	return 0;
 }
 
-void Span::printSpan() const
+int Span::getSmallest() const
+{
+	if(_container.empty())
+		throw std::runtime_error("getSmallest(): Container is empty");
+
+	int num = *std::min_element(_container.begin(), _container.end());
+	return num;
+}
+
+int Span::getLargest() const
+{
+	if(_container.empty())
+		throw std::runtime_error("getLargest(): Container is empty");
+
+	int num = *std::max_element(_container.begin(), _container.end());
+	return num;
+}
+
+void Span::printContainer() const
 {
 	std::vector<int>::const_iterator it;
-
 	std::cout << "Container: ";
 
 	for(it = _container.begin(); it != _container.end(); it++)
@@ -78,14 +121,23 @@ void Span::printSpan() const
 	std::cout << "\n";
 }
 
-Span::Span(unsigned int n) : N(n){_container.reserve(N);}
+Span::Span(unsigned int n) : N(n), smalls(0), smallsPartner(0)
+{	
+	_container.reserve(N);
+}
 
-Span::Span(const Span& other) : N(other.N) {}
+Span::Span(const Span& other) : N(other.N), _container(other._container),
+								smalls(other.smalls), smallsPartner(other.smallsPartner){}
 
 Span& Span::operator=(const Span& other)
 {
 	if (this != &other)
+	{
 		N = other.N;
+		_container = other._container;
+		smalls = other.smalls;
+		smallsPartner = other.smallsPartner;
+	}
 	return *this;
 }
 
