@@ -116,6 +116,7 @@ int main(void)
 	// Testing addMultipleNums()
 	std::cout << "--- Testing: addMultipleNums() ---\n\n";
 	std::cout << "||| Int Vector |||\n\n";
+
 	Span span(10);
 	std::vector<int> nums;
 	int low = -10;
@@ -133,9 +134,7 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	try
 	{
-		// Adding Numbers
 		span.printContainer();
-		// span.printContainer();
 		
 		// Testing Spans
 		int longy = span.longestSpan();
@@ -165,9 +164,7 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	try
 	{
-		// Adding Numbers
 		spanArray.printContainer();
-		// span.printContainer();
 		
 		// Testing Spans
 		int longy = spanArray.longestSpan();
@@ -189,8 +186,8 @@ int main(void)
 
 	// More tests
 	std::cout << "----------- More Tests -----------\n\n";
-	
 	std::cout << "||| Testing container with 0 space |||\n\n";
+
 	Span tests(0);
 	std::vector<int> spanTests;
 	spanTests.push_back(8);
@@ -202,6 +199,7 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	std::cout << "\n\n||| Testing container with 1 space |||\n\n";
+
 	Span testOne(1);
 	std::vector<int> spanOne;
 	spanOne.push_back(8);
@@ -219,6 +217,7 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	
 	std::cout << "\n\n||| Testing container with 2 spaces |||\n\n";
+
 	Span testTwo(2);
 	std::vector<int> spanTwo;
 	spanTwo.push_back(8);
@@ -251,12 +250,14 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	std::cout << "--------------- Grand Finale ---------------\n\n";
-	std::cout << "||| Testing container with 30,000 spaces |||\n\n";
+	std::cout << "||| Testing container with 30,000 spaces |||\n";
+	std::cout << "--------------------------------------------\n";
+	std::cout << "|||******* INT32_MIN to INT32_MAX *******|||\n";
 	
 	Span giga(30000);
 	std::vector<int> vectGiga;
-	low = INT32_MIN / 2;
-	high = INT32_MAX / 2;
+	low  =(INT32_MIN / 2);
+	high =(INT32_MAX / 2);
 
 	for(unsigned int i = 0; i < giga.getN(); i++)
 	{
@@ -266,13 +267,6 @@ int main(void)
 	try
 	{
 		giga.addMultipleNums(vectGiga.begin(), vectGiga.end());
-	}
-	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
-
-	std::cout << "||| Testing adding 30,001'th number |||\n\n";
-	try
-	{
-		giga.addNumber(1);
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	try
@@ -295,6 +289,13 @@ int main(void)
 				  << ", " << large << ")\n";
 		std::cout << "Short Span Pair: (" << giga.smalls 
 				  << ", " << giga.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "||| Testing adding 30,000 and 1'th number |||\n\n";
+	try
+	{
+		giga.addNumber(1);
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	return 0;
