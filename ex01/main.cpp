@@ -17,25 +17,130 @@ int main(void)
 	std::cout << sp.longestSpan() << std::endl;
 
 	// My Tests
-	std::cout << "------------ My Tests ------------\n";
+	std::cout << "------------ My Tests ------------\n\n";
+	std::cout << "||| Testing: addNumber() |||\n\n";
 
-	Span span(20);
-	int num1 = -500000;
-	int num2 = 6000000;
+	Span addNum(5);
 	try
 	{
 		// Adding Numbers
-		span.addMultipleNums(num1, num2);
+		addNum.addNumber(4);
+		addNum.addNumber(1);
+		addNum.addNumber(5);
+		addNum.addNumber(4);
+		addNum.addNumber(2);
+		addNum.addNumber(6);
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
+		addNum.printContainer();
+		// Testing Spans
+		int longy = addNum.longestSpan();
+		std::cout << "\nLongest Span:  " << longy << "\n";
 
-		// Print Container
+		int shorty = addNum.shortestSpan();
+		std::cout << "Shortest Span: " << shorty << "\n\n";
+
+		int small = addNum.getSmallest();
+		int large = addNum.getLargest();
+
+		// Getting pairs
+		std::cout << "Long Span Pair:  (" << small 
+					<< ", " << large << ")\n";
+		std::cout << "Short Span Pair: (" << addNum.smalls 
+					<< ", " << addNum.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n||| Testing container with minus space |||\n\n";
+	try
+	{
+		Span span(-1);	
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing container with 0 space |||\n\n";
+	Span addNumEmpty(0);
+	try
+	{
+		addNumEmpty.addNumber(3);
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing container with 1 space |||\n\n";
+	Span addNumOne(1);
+	try
+	{
+		addNumOne.addNumber(3);
+		addNumOne.addNumber(4);
+	}
+	catch(const std::exception& e){std::cerr << e.what() << '\n';}
+	try
+	{
+		addNumOne.printContainer();
+		addNumOne.longestSpan();
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing container with 2 spaces |||\n\n";
+	Span addNumTwo(2);
+	try
+	{
+		addNumTwo.addNumber(3);
+		addNumTwo.addNumber(6);
+		addNumTwo.addNumber(9);
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
+		addNumTwo.printContainer();
+		// Testing Spans
+		int longy = addNumTwo.longestSpan();
+		std::cout << "\nLongest Span:  " << longy << "\n";
+
+		int shorty = addNumTwo.shortestSpan();
+		std::cout << "Shortest Span: " << shorty << "\n\n";
+
+		int small = addNumTwo.getSmallest();
+		int large = addNumTwo.getLargest();
+
+		// Getting pairs
+		std::cout << "Long Span Pair:  (" << small 
+				  << ", " << large << ")\n";
+		std::cout << "Short Span Pair: (" << addNumTwo.smalls 
+				  << ", " << addNumTwo.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	// Testing addMultipleNums()
+	std::cout << "--- Testing: addMultipleNums() ---\n\n";
+	std::cout << "||| Int Vector |||\n\n";
+	Span span(10);
+	std::vector<int> nums;
+	int low = -10;
+	int high = 10;
+
+	for(unsigned int i = 0; i < span.getN(); i++)
+	{
+		int entry = low + rand() % (high - low + 1);
+		nums.push_back(entry);
+	}
+	try
+	{
+		span.addMultipleNums(nums.begin(), nums.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
+		// Adding Numbers
+		span.printContainer();
 		// span.printContainer();
-		std::cout << "\n";
 		
-		// Testing Longest Span
+		// Testing Spans
 		int longy = span.longestSpan();
-		std::cout << "Longest Span:  " << longy << "\n";
+		std::cout << "\nLongest Span:  " << longy << "\n";
 	
-		// Testing Shortest Span
 		int shorty = span.shortestSpan();
 		std::cout << "Shortest Span: " << shorty << "\n\n";
 
@@ -48,46 +153,89 @@ int main(void)
 		std::cout << "Short Span Pair: (" << span.smalls 
 				  << ", " << span.smallsPartner << ")\n\n";
 	}
-	catch(const std::exception& e)
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "||| Int Array |||\n\n";
+	Span spanArray(3);
+	int numsArray [] = {2, 4, 6};
+	try
 	{
-		std::cerr << e.what() << '\n';
+		spanArray.addMultipleNums(numsArray, numsArray + (sizeof(numsArray) / sizeof(numsArray[0])));
 	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
+		// Adding Numbers
+		spanArray.printContainer();
+		// span.printContainer();
+		
+		// Testing Spans
+		int longy = spanArray.longestSpan();
+		std::cout << "\nLongest Span:  " << longy << "\n";
+	
+		int shorty = spanArray.shortestSpan();
+		std::cout << "Shortest Span: " << shorty << "\n\n";
+
+		int small = spanArray.getSmallest();
+		int large = spanArray.getLargest();
+
+		// Getting pairs
+		std::cout << "Long Span Pair:  (" << small 
+				  << ", " << large << ")\n";
+		std::cout << "Short Span Pair: (" << spanArray.smalls 
+				  << ", " << spanArray.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	// More tests
 	std::cout << "----------- More Tests -----------\n\n";
-	std::cout << "Testing empty container:\n";
+	
+	std::cout << "||| Testing container with 0 space |||\n\n";
 	Span tests(0);
+	std::vector<int> spanTests;
+	spanTests.push_back(8);
+	spanTests.push_back(3);
 	try
 	{
-		tests.addMultipleNums(-300, 600);
+		tests.addMultipleNums(spanTests.begin(), spanTests.end());
 	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "\nTesting container with only 1 number:\n";
+	std::cout << "\n\n||| Testing container with 1 space |||\n\n";
 	Span testOne(1);
+	std::vector<int> spanOne;
+	spanOne.push_back(8);
+	spanOne.push_back(5);
 	try
 	{
-		testOne.addMultipleNums(-300, 600);
+		testOne.addMultipleNums(spanOne.begin(), spanOne.end());
 	}
-	catch(const std::exception& e)
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
 	{
-		std::cerr << e.what() << '\n';
+		testOne.printContainer();
+		testOne.longestSpan();
 	}
-
-	std::cout << "\nTesting container with only 2 numbers:\n\n";
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	
+	std::cout << "\n\n||| Testing container with 2 spaces |||\n\n";
 	Span testTwo(2);
+	std::vector<int> spanTwo;
+	spanTwo.push_back(8);
+	spanTwo.push_back(3);
+	spanTwo.push_back(4);
 	try
 	{
-		testTwo.addMultipleNums(100, 200);
+		testTwo.addMultipleNums(spanTwo.begin(), spanTwo.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
 		testTwo.printContainer();
-		// Testing Longest Span
+		// Testing Spans
 		int longy = testTwo.longestSpan();
 		std::cout << "\nLongest Span:  " << longy << "\n";
 	
-		// Testing Shortest Span
 		int shorty = testTwo.shortestSpan();
 		std::cout << "Shortest Span: " << shorty << "\n\n";
 
@@ -100,10 +248,54 @@ int main(void)
 		std::cout << "Short Span Pair: (" << testTwo.smalls 
 				  << ", " << testTwo.smallsPartner << ")\n\n";
 	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "--------------- Grand Finale ---------------\n\n";
+	std::cout << "||| Testing container with 30,000 spaces |||\n\n";
 	
+	Span giga(30000);
+	std::vector<int> vectGiga;
+	low = INT32_MIN / 2;
+	high = INT32_MAX / 2;
+
+	for(unsigned int i = 0; i < giga.getN(); i++)
+	{
+		int entry = low + rand() % (high - low + 1);
+		vectGiga.push_back(entry);
+	}
+	try
+	{
+		giga.addMultipleNums(vectGiga.begin(), vectGiga.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "||| Testing adding 30,001'th number |||\n\n";
+	try
+	{
+		giga.addNumber(1);
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{
+		// Don't print container
+		// giga.printContainer();
+
+		// Testing Spans
+		int longy = giga.longestSpan();
+		std::cout << "\nLongest Span:  " << longy << "\n";
+	
+		int shorty = giga.shortestSpan();
+		std::cout << "Shortest Span: " << shorty << "\n\n";
+
+		int small = giga.getSmallest();
+		int large = giga.getLargest();
+
+		// Getting pairs
+		std::cout << "Long Span Pair:  (" << small 
+				  << ", " << large << ")\n";
+		std::cout << "Short Span Pair: (" << giga.smalls 
+				  << ", " << giga.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	return 0;
 }

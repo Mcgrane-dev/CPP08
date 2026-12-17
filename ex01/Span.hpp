@@ -2,6 +2,7 @@
 #define SPAN_HPP
 
 #include <vector>
+#include <climits>
 #include <iostream>
 #include <stdexcept>
 #include <algorithm>
@@ -15,19 +16,32 @@ public:
 	int smalls;
 	int smallsPartner;
 
-	void printContainer() const;
 	int longestSpan();
 	int shortestSpan();
-	int addNumber(int num);
-	void addMultipleNums(int num1, int num2);
-	int getSmallest() const;
+	unsigned int getN();
 	int getLargest() const;
+	int getSmallest() const;
+	void addNumber(int num);
+	void printContainer() const;
 
 	Span(unsigned int N);
 	Span(const Span& other);
+	Span(int n);
 	Span& operator=(const Span& other);
 	~Span();
 
+	template<typename iter>
+	void addMultipleNums(iter first, iter last)
+	{
+		if(N == 0)
+			throw std::runtime_error("addMultipleNums(): container size = 0");
+		for(; first != last; first++)
+		{
+			if(_container.size() == N)
+				throw std::runtime_error("addMultipleNums(): container full");
+			_container.push_back(*first);
+		}
+	}
 };
 
 #endif
