@@ -18,25 +18,15 @@ int main(void)
 
 	// My Tests
 	std::cout << "------------ My Tests ------------\n\n";
-	std::cout << "||| Testing addNumber() INT_MIN |||\n\n";
+	std::cout << "||| Testing addNumber() INT_MAX |||\n\n";
 
-	Span minInt(1);
-	std::vector<int> minVect;
-	minVect.push_back(INT32_MIN);
+	Span minInt(2);
 	try
 	{
-		minInt.addMultipleNums(minVect.begin(), minVect.end());
-	}
-	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
-
-	std::cout << "\n\n||| Testing addNumber() INT_MAX |||\n\n";
-
-	Span maxInt(1);
-	std::vector<int> maxVect;
-	maxVect.push_back(INT32_MAX);
-	try
-	{
-		maxInt.addMultipleNums(maxVect.begin(), maxVect.end());
+		minInt.addNumber(INT_MIN);
+		minInt.addNumber(INT_MAX);
+		minInt.printContainer();
+		minInt.longestSpan();
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
@@ -136,25 +126,17 @@ int main(void)
 
 	// Testing addMultipleNums()
 	std::cout << "--- Testing: addMultipleNums() ---\n\n";
-	std::cout << "||| Testing addMultipleNums() INT_MIN |||\n\n";
+	std::cout << "||| Testing addMultipleNums() INT_MAX |||\n\n";
 
-	Span intMin(1);
+	Span intMin(2);
 	std::vector<int> vectMin;
-	vectMin.push_back(INT32_MIN);
+	vectMin.push_back(INT_MIN);
+	vectMin.push_back(INT_MAX);
 	try
 	{
 		intMin.addMultipleNums(vectMin.begin(), vectMin.end());
-	}
-	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
-
-	std::cout << "\n\n||| Testing addMultipleNums() INT_MAX |||\n\n";
-
-	Span intMax(1);
-	std::vector<int> vectMax;
-	vectMax.push_back(INT32_MAX);
-	try
-	{
-		intMax.addMultipleNums(vectMax.begin(), vectMax.end());
+		intMin.printContainer();
+		intMin.shortestSpan();
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
@@ -332,12 +314,12 @@ int main(void)
 	std::cout << "----------------- Grand Finale ------------------\n\n";
 	std::cout << "||| Testing container with 100,000,000 spaces |||\n";
 	std::cout << "-------------------------------------------------\n";
-	std::cout << "|||******* INT32_MIN/2 to INT32_MAX/2 ********|||\n";
+	std::cout << "|||******* INT_MIN / 2 to INT_MAX / 2 ********|||\n";
 	
 	Span giga(100000000);
 	std::vector<int> vectGiga;
-	low  =(INT32_MIN / 2);
-	high =(INT32_MAX / 2);
+	low  =(INT_MIN / 2);
+	high =(INT_MAX / 2);
 
 	for(unsigned int i = 0; i < giga.getN(); i++)
 	{

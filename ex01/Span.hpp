@@ -19,8 +19,8 @@ public:
 	int longestSpan();
 	int shortestSpan();
 	unsigned int getN() const;
-	int getLargest() const;
-	int getSmallest() const;
+	long long getLargest() const;
+	long long getSmallest() const;
 	void addNumber(int num);
 	void printContainer() const;
 
@@ -37,10 +37,6 @@ public:
 			throw std::runtime_error("addMultipleNums(): container size = 0");
 		for(; first != last; first++)
 		{
-			if(*first < (INT32_MIN / 2))
-				throw std::runtime_error("addMultipleNums(): Value too small - Difference could exceed INT_MIN");
-			if(*first > (INT32_MAX / 2))
-				throw std::runtime_error("addMultipleNums(): Value too large - Difference could exceed INT_MAX");
 			if(_container.size() == N)
 				throw std::runtime_error("addMultipleNums(): container full");
 			_container.push_back(*first);
