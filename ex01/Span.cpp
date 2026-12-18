@@ -1,20 +1,5 @@
 #include "Span.hpp"
 
-// void Span::addMultipleNums(int num1, int num2)
-// {
-// 	if(N < 1)
-// 		throw std::runtime_error("addMultipleNums(): Container is empty");
-	
-// 	int low = std::min(num1, num2);
-// 	int high = std::max(num1, num2);
-
-// 	for(unsigned int i = 0; i < N; i++)
-// 	{
-// 		int num = low + rand() % (high - low + 1);
-// 		this->addNumber(num);
-// 	}
-// }
-
 int Span::shortestSpan()
 {
 	if(_container.empty())
