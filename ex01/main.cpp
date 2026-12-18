@@ -158,7 +158,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "\n||| Testing Int Vector |||\n\n";
+	std::cout << "\n\n||| Testing Int Vector |||\n\n";
 
 	Span span(10);
 	std::vector<int> nums;
@@ -197,7 +197,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "||| Testing Int Array |||\n\n";
+	std::cout << "\n||| Testing Int Array |||\n\n";
 	Span spanArray(3);
 	int numsArray [] = {2, 4, 6};
 	try
@@ -329,12 +329,12 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "--------------- Grand Finale ---------------\n\n";
-	std::cout << "||| Testing container with 50,000 spaces |||\n";
-	std::cout << "--------------------------------------------\n";
-	std::cout << "|||***** INT32_MIN/2 to INT32_MAX/2 *****|||\n";
+	std::cout << "----------------- Grand Finale ------------------\n\n";
+	std::cout << "||| Testing container with 100,000,000 spaces |||\n";
+	std::cout << "-------------------------------------------------\n";
+	std::cout << "|||******* INT32_MIN/2 to INT32_MAX/2 ********|||\n";
 	
-	Span giga(50000);
+	Span giga(100000000);
 	std::vector<int> vectGiga;
 	low  =(INT32_MIN / 2);
 	high =(INT32_MAX / 2);
@@ -371,7 +371,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "||| Testing adding 50,000 and 1'th number |||\n\n";
+	std::cout << "||| Testing adding 100,000,000 and 1'th number |||\n\n";
 	try
 	{
 		giga.addNumber(1);

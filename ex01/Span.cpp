@@ -9,34 +9,25 @@ int Span::shortestSpan()
 
 	int diff = 0;
 	std::vector<int>::const_iterator it;
-	std::vector<int>::const_iterator init;
+	std::vector<int> sorted = _container;
+	std::sort(sorted.begin(), sorted.end());
 
-	for(it = _container.begin(); it != _container.end(); it++)
-	{
-		for(init = it; init != _container.end(); init++)
-		{
-			if(it == init)
-				continue;
-			int tmpDiff = *it - *init;
+	for(it = sorted.begin(); it != sorted.end(); it++)
+	{	
+		std::vector<int>::const_iterator next = it + 1;
+		int tmpDiff = *it - *next;
 	
-			if(*it - *init == 0)
-			{
-				diff = 0;
-				smalls = *it;
-				smallsPartner = *init;
+		if(tmpDiff < 0)
+			tmpDiff *= -1;
+
+		if(diff == 0 || diff > tmpDiff)
+		{
+			diff = tmpDiff;
+			smalls = *it;
+			smallsPartner = *next;
+			if(diff == 0)
 				break;
-			}
-			if(tmpDiff < 0)
-				tmpDiff *= -1;
-			if(diff == 0 || tmpDiff < diff)
-			{
-				diff = tmpDiff;
-				smalls = *it;
-				smallsPartner = *init;
-			}
 		}
-		if(diff == 0)
-			break;
 	}
 	return diff;
 }
@@ -48,25 +39,10 @@ int Span::longestSpan()
 	if(_container.size() < 2)
 		throw std::runtime_error("longestSpan(): container needs at least 2 numbers");
 
-	int diff = 0;
-	std::vector<int>::const_iterator it;
-	std::vector<int>::const_iterator init;
+	int min = getSmallest();
+	int max = getLargest();
+	int diff = max - min;
 
-	for(it = _container.begin(); it != _container.end(); it++)
-	{
-		for(init = it; init != _container.end(); init++)
-		{
-			if(it == init)
-				continue;
-
-			int tmpDiff = *it - *init;
-
-			if(tmpDiff < 0)
-				tmpDiff *= -1;
-			if(diff == 0 || tmpDiff > diff)
-				diff = tmpDiff;
-		}
-	}
 	return diff;
 }
 
