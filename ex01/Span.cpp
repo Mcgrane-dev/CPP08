@@ -87,8 +87,13 @@ int Span::longestSpan()
 
 void Span::addNumber(int num)
 {
+	if(num < (INT32_MIN / 2))
+		throw std::runtime_error("addNumber(): Value too small - Difference could exceed INT_MIN");
+	if(num > (INT32_MAX / 2))
+		throw std::runtime_error("addNumber(): Value too large - Difference could exceed INT_MAX");
 	if(N < 1)
 		throw std::runtime_error("addNumber(): container has no space");
+
 	if(_container.size() == N)
 	{
 		throw std::runtime_error("addNumber(): container is full");
@@ -126,7 +131,7 @@ void Span::printContainer() const
 	std::cout << "\n";
 }
 
-unsigned int Span::getN()
+unsigned int Span::getN() const
 {
 	return N;
 }

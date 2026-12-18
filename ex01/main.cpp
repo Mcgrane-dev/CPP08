@@ -18,7 +18,29 @@ int main(void)
 
 	// My Tests
 	std::cout << "------------ My Tests ------------\n\n";
-	std::cout << "||| Testing: addNumber() |||\n\n";
+	std::cout << "||| Testing addNumber() INT_MIN |||\n\n";
+
+	Span minInt(1);
+	std::vector<int> minVect;
+	minVect.push_back(INT32_MIN);
+	try
+	{
+		minInt.addMultipleNums(minVect.begin(), minVect.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing addNumber() INT_MAX |||\n\n";
+
+	Span maxInt(1);
+	std::vector<int> maxVect;
+	maxVect.push_back(INT32_MAX);
+	try
+	{
+		maxInt.addMultipleNums(maxVect.begin(), maxVect.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing: addNumber() & trying to add an extra number |||\n\n";
 
 	Span addNum(5);
 	try
@@ -68,7 +90,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "\n\n||| Testing container with 1 space |||\n\n";
+	std::cout << "\n\n||| Testing container with 1 space & trying to add another number |||\n\n";
 	Span addNumOne(1);
 	try
 	{
@@ -89,7 +111,6 @@ int main(void)
 	{
 		addNumTwo.addNumber(3);
 		addNumTwo.addNumber(6);
-		addNumTwo.addNumber(9);
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	try
@@ -115,7 +136,29 @@ int main(void)
 
 	// Testing addMultipleNums()
 	std::cout << "--- Testing: addMultipleNums() ---\n\n";
-	std::cout << "||| Int Vector |||\n\n";
+	std::cout << "||| Testing addMultipleNums() INT_MIN |||\n\n";
+
+	Span intMin(1);
+	std::vector<int> vectMin;
+	vectMin.push_back(INT32_MIN);
+	try
+	{
+		intMin.addMultipleNums(vectMin.begin(), vectMin.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n\n||| Testing addMultipleNums() INT_MAX |||\n\n";
+
+	Span intMax(1);
+	std::vector<int> vectMax;
+	vectMax.push_back(INT32_MAX);
+	try
+	{
+		intMax.addMultipleNums(vectMax.begin(), vectMax.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n||| Testing Int Vector |||\n\n";
 
 	Span span(10);
 	std::vector<int> nums;
@@ -154,7 +197,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "||| Int Array |||\n\n";
+	std::cout << "||| Testing Int Array |||\n\n";
 	Span spanArray(3);
 	int numsArray [] = {2, 4, 6};
 	try
@@ -191,14 +234,13 @@ int main(void)
 	Span tests(0);
 	std::vector<int> spanTests;
 	spanTests.push_back(8);
-	spanTests.push_back(3);
 	try
 	{
 		tests.addMultipleNums(spanTests.begin(), spanTests.end());
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "\n\n||| Testing container with 1 space |||\n\n";
+	std::cout << "\n\n||| Testing container with 1 space & trying to add another number |||\n\n";
 
 	Span testOne(1);
 	std::vector<int> spanOne;
@@ -222,7 +264,6 @@ int main(void)
 	std::vector<int> spanTwo;
 	spanTwo.push_back(8);
 	spanTwo.push_back(3);
-	spanTwo.push_back(4);
 	try
 	{
 		testTwo.addMultipleNums(spanTwo.begin(), spanTwo.end());
@@ -249,12 +290,51 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "--------------- Grand Finale ---------------\n\n";
-	std::cout << "||| Testing container with 30,000 spaces |||\n";
-	std::cout << "--------------------------------------------\n";
-	std::cout << "|||******* INT32_MIN to INT32_MAX *******|||\n";
+	std::cout << "\n||| Testing container with 10,000 spaces |||\n";
+
+	Span ten(10000);
+	std::vector<int> vectTen;
+	low  =-1000000;
+	high = 1000000;
+
+	for(unsigned int i = 0; i < ten.getN(); i++)
+	{
+		int entry = low + rand() % (high - low + 1);
+		vectTen.push_back(entry);
+	}
+	try
+	{
+		ten.addMultipleNums(vectTen.begin(), vectTen.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+	try
+	{	// Don't print container
+		// ten.printContainer();
+
+		// Testing Spans
+		int longy = ten.longestSpan();
+		std::cout << "\nLongest Span:  " << longy << "\n";
 	
-	Span giga(30000);
+		int shorty = ten.shortestSpan();
+		std::cout << "Shortest Span: " << shorty << "\n\n";
+
+		int small = ten.getSmallest();
+		int large = ten.getLargest();
+
+		// Getting pairs
+		std::cout << "Long Span Pair:  (" << small 
+				  << ", " << large << ")\n";
+		std::cout << "Short Span Pair: (" << ten.smalls 
+				  << ", " << ten.smallsPartner << ")\n\n";
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "--------------- Grand Finale ---------------\n\n";
+	std::cout << "||| Testing container with 50,000 spaces |||\n";
+	std::cout << "--------------------------------------------\n";
+	std::cout << "|||***** INT32_MIN/2 to INT32_MAX/2 *****|||\n";
+	
+	Span giga(50000);
 	std::vector<int> vectGiga;
 	low  =(INT32_MIN / 2);
 	high =(INT32_MAX / 2);
@@ -270,8 +350,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 	try
-	{
-		// Don't print container
+	{	// Don't print container
 		// giga.printContainer();
 
 		// Testing Spans
@@ -292,7 +371,7 @@ int main(void)
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
-	std::cout << "||| Testing adding 30,000 and 1'th number |||\n\n";
+	std::cout << "||| Testing adding 50,000 and 1'th number |||\n\n";
 	try
 	{
 		giga.addNumber(1);
