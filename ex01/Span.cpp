@@ -28,7 +28,7 @@ int Span::shortestSpan()
 	for(it = sorted.begin(); it != sorted.end() - 1; it++)
 	{	
 		std::vector<int>::const_iterator next = it + 1;
-		long long tmpDiff = *it - *next;
+		long long tmpDiff = static_cast<long long>(*it) - static_cast<long long>(*next);
 
 		if(tmpDiff > INT_MAX || tmpDiff < INT_MIN)
 			throw std::runtime_error("shortestSpan(): Span exceeded the limits of <int>");
@@ -36,7 +36,7 @@ int Span::shortestSpan()
 		if(tmpDiff < 0)
 			tmpDiff *= -1;
 
-		if(diff == 0 || diff > tmpDiff)
+		if(diff == 0 || tmpDiff < diff)
 		{
 			diff = tmpDiff;
 			smalls = *it;
@@ -55,9 +55,9 @@ int Span::longestSpan()
 	if(_container.size() < 2)
 		throw std::runtime_error("longestSpan(): container needs at least 2 numbers");
 
-	long long min = getSmallest();
-	long long max = getLargest();
-	long long tmpDiff = max - min;
+	int min = getSmallest();
+	int max = getLargest();
+	long long tmpDiff = static_cast<long long>(max) - static_cast<long long>(min);
 
 	if(tmpDiff > INT_MAX || tmpDiff < INT_MIN)
 		throw std::runtime_error("LongestSpan(): Span exceeded the limits of <int>");
@@ -79,21 +79,21 @@ void Span::addNumber(int num)
 	_container.push_back(num);
 }
 
-long long Span::getSmallest() const
+int Span::getSmallest() const
 {
 	if(_container.empty())
 		throw std::runtime_error("getSmallest(): container is empty");
 
-	long long num = *std::min_element(_container.begin(), _container.end());
+	int num = *std::min_element(_container.begin(), _container.end());
 	return num;
 }
 
-long long Span::getLargest() const
+int Span::getLargest() const
 {
 	if(_container.empty())
 		throw std::runtime_error("getLargest(): container is empty");
 
-	long long num = *std::max_element(_container.begin(), _container.end());
+	int num = *std::max_element(_container.begin(), _container.end());
 	return num;
 }
 

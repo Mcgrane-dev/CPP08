@@ -31,7 +31,6 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	std::cout << "\n\n||| Testing: addNumber() & trying to add an extra number |||\n\n";
-
 	Span addNum(5);
 	try
 	{
@@ -125,7 +124,7 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	// Testing addMultipleNums()
-	std::cout << "--- Testing: addMultipleNums() ---\n\n";
+	std::cout << "\n--- Testing: addMultipleNums() ---\n\n";
 	std::cout << "||| Testing addMultipleNums() INT_MAX |||\n\n";
 
 	Span intMin(2);
@@ -276,8 +275,8 @@ int main(void)
 
 	Span ten(10000);
 	std::vector<int> vectTen;
-	low  =-1000000;
-	high = 1000000;
+	low  = INT_MIN / 2;
+	high = INT_MAX / 2;
 
 	for(unsigned int i = 0; i < ten.getN(); i++)
 	{
@@ -354,10 +353,19 @@ int main(void)
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
 
 	std::cout << "||| Testing adding 100,000,000 and 1'th number |||\n\n";
+	std::cout << "------------------ addNumber() -------------------\n\n";
 	try
 	{
 		giga.addNumber(1);
 	}
 	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
+	std::cout << "\n--------------- addMultipleNums() ----------------\n\n";
+	try
+	{
+		giga.addMultipleNums(vectGiga.begin(), vectGiga.end());
+	}
+	catch(const std::exception& e) {std::cerr << e.what() << '\n';}
+
 	return 0;
 }

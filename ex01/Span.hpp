@@ -19,8 +19,8 @@ public:
 	int longestSpan();
 	int shortestSpan();
 	unsigned int getN() const;
-	long long getLargest() const;
-	long long getSmallest() const;
+	int getLargest() const;
+	int getSmallest() const;
 	void addNumber(int num);
 	void printContainer() const;
 
