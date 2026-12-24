@@ -14,7 +14,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CXX) $(OBJ) -o $(NAME)
 
-$(OBJDIR)/main.o: main.cpp 
+$(OBJDIR)/main.o: main.cpp MutantStack.hpp MutantStack.tpp
 	@mkdir -p $(OBJDIR)
 	$(CXX) $(CXXFLAGS) -c main.cpp -o $(OBJDIR)/main.o
 
